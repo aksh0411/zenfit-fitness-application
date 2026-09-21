@@ -1570,12 +1570,6 @@ cell.title =
 
         if (!Array.isArray(data)) data = [];
 
-        let sessions = getNumber("zenfitWorkoutSessions");
-        if (sessions > 0 && data.length === 0) {
-            data = Array.from({ length: Math.min(sessions, 35) }, () => Math.floor(Math.random() * 4) + 1);
-            localStorage.setItem("zenfitActivityData", JSON.stringify(data));
-        }
-
         let padded = [...data];
         while (padded.length < 35) {
             padded.unshift(0);

@@ -727,6 +727,15 @@
             flex: 1;
         }
 
+        /* Keep the desktop heatmap compact without changing the phone layout. */
+        @media (min-width: 681px) {
+            .heatmap {
+                grid-template-columns: repeat(7, 42px);
+                justify-content: center;
+                flex: 0 0 auto;
+            }
+        }
+
         .heat-cell,
         .heatmap-cell {
             aspect-ratio: 1;
@@ -1932,7 +1941,7 @@
                         <span>⚡</span>
                         <div class="heat-stat-content">
                             <strong id="heatCalories">0</strong>
-                            <small>Calories</small>
+                            <small title="Estimated from your profile weight and activity intensity">Est. Calories</small>
                         </div>
                     </div>
                 </div>

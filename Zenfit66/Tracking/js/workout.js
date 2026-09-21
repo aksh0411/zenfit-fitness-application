@@ -3,6 +3,98 @@ document.addEventListener(
 function(){
 
 
+function getProfileWeightKg(){
+
+const profileKeys = [
+"zenfitProfile",
+"zenfit_user"
+];
+
+
+for(const key of profileKeys){
+
+try{
+
+const profile = JSON.parse(
+localStorage.getItem(key) || "{}"
+);
+
+
+const weight = Number(profile.weight);
+
+
+if(Number.isFinite(weight) && weight >= 30 && weight <= 300){
+return weight;
+}
+
+}
+catch(error){}
+
+}
+
+
+return null;
+
+}
+
+
+function getWorkoutMet(exercise, durationMinutes, distanceKm){
+
+const speedKmh = distanceKm > 0
+? (distanceKm / durationMinutes) * 60
+: null;
+
+
+if(exercise === "Running"){
+
+if(speedKmh === null) return 9.3;
+if(speedKmh < 6.8) return 6.5;
+if(speedKmh < 7.8) return 7.8;
+if(speedKmh < 8.5) return 8.5;
+if(speedKmh < 9.4) return 9.0;
+if(speedKmh < 10.2) return 9.3;
+if(speedKmh < 10.9) return 10.5;
+if(speedKmh < 11.7) return 11.0;
+if(speedKmh < 12.9) return 11.8;
+return 12.0;
+
+}
+
+
+if(exercise === "Cycling"){
+
+if(speedKmh === null) return 6.8;
+if(speedKmh < 16) return 4.0;
+if(speedKmh < 19.2) return 6.8;
+if(speedKmh < 22.4) return 8.0;
+if(speedKmh < 25.6) return 10.0;
+if(speedKmh < 30.6) return 12.0;
+return 16.8;
+
+}
+
+
+const metByExercise = {
+"Weight Training": 5.0,
+"Yoga": 2.3,
+"HIIT": 11.0
+};
+
+
+return metByExercise[exercise] || 5.0;
+
+}
+
+
+function estimateCalories(met, weightKg, durationMinutes){
+
+return Math.round(
+met * 3.5 * weightKg / 200 * durationMinutes
+);
+
+}
+
+
 
 const saveBtn =
 document.getElementById(
@@ -36,30 +128,33 @@ if (!duration || duration <= 0) {
 
 /*
 CALORIES
+
+Use the 2024 Adult Compendium MET values and the user's stored
+weight. Pace selects the running/cycling MET when a distance is given.
 */
 
 
-const calorieRate = {
+const weightKg = getProfileWeightKg();
 
 
-"Running":10,
-
-"Cycling":8,
-
-"Weight Training":6,
-
-"Yoga":4,
-
-"HIIT":12
+if(!weightKg){
+alert("Add your current weight in Body Stats before saving a workout so calories can be estimated accurately.");
+return;
+}
 
 
-};
+const met = getWorkoutMet(
+exercise,
+duration,
+distance
+);
 
 
-
-const calories =
-duration *
-calorieRate[exercise];
+const calories = estimateCalories(
+met,
+weightKg,
+duration
+);
 
 
 

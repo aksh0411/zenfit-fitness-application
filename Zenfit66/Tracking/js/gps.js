@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (activeUser) {
                 merged.name = activeUser.fullName || activeUser.name || merged.name;
                 merged.email = activeUser.email || merged.email;
+                merged.weight = activeUser.weight || merged.weight;
             }
             return merged;
         } catch (e) {
@@ -32,6 +33,37 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const profile = loadProfile();
+
+    function getProfileWeightKg() {
+        const weight = Number(profile.weight);
+        return Number.isFinite(weight) && weight >= 30 && weight <= 300
+            ? weight
+            : null;
+    }
+
+    function getGpsMet(speedKmh) {
+        if (speedKmh < 4) return 3.0;
+        if (speedKmh < 4.8) return 3.5;
+        if (speedKmh < 5.6) return 3.8;
+        if (speedKmh < 6.4) return 4.8;
+        if (speedKmh < 7.2) return 5.8;
+        if (speedKmh < 8.0) return 6.8;
+        if (speedKmh < 8.8) return 7.5;
+        if (speedKmh < 10.2) return 8.5;
+        if (speedKmh < 11.0) return 9.0;
+        if (speedKmh < 11.7) return 9.3;
+        if (speedKmh < 12.9) return 10.5;
+        return 11.0;
+    }
+
+    function estimateGpsCalories(durationSeconds, averageSpeedKmh) {
+        const weightKg = getProfileWeightKg();
+        if (!weightKg || durationSeconds <= 0) return 0;
+
+        const durationMinutes = durationSeconds / 60;
+        const met = getGpsMet(averageSpeedKmh);
+        return Math.round(met * 3.5 * weightKg / 200 * durationMinutes);
+    }
 
     function getInitials(name) {
         if (!name || !name.trim()) return "U";
@@ -390,7 +422,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const distKm = parseFloat((totalDistanceMeters / 1000).toFixed(2));
         const durationText = formatDuration(elapsedSeconds);
         const avgSpeed = elapsedSeconds > 0 ? (totalDistanceMeters / elapsedSeconds) * 3.6 : 0;
-        const calories = Math.round(distKm * 65);
+        const calories = estimateGpsCalories(elapsedSeconds, avgSpeed);
+        const metValue = getGpsMet(avgSpeed);
+        const hasRecordedActivity = elapsedSeconds > 0 && totalDistanceMeters > 0;
 
         const now = new Date();
         const timestampStr = now.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + ", " +
@@ -407,6 +441,8 @@ document.addEventListener("DOMContentLoaded", function () {
             durationText: durationText,
             avgSpeedKmH: parseFloat(avgSpeed.toFixed(1)),
             calories: calories,
+            calorieMethod: "MET estimate",
+            metValue: metValue,
             points: routePoints.map(p => ({ lat: p.lat, lng: p.lng })),
             startLoc: routePoints[0] ? `${routePoints[0].lat.toFixed(3)}, ${routePoints[0].lng.toFixed(3)}` : "Current Location",
             endLoc: routePoints.length > 0 ? `${routePoints[routePoints.length - 1].lat.toFixed(3)}, ${routePoints[routePoints.length - 1].lng.toFixed(3)}` : "Destination"
@@ -424,6 +460,25 @@ document.addEventListener("DOMContentLoaded", function () {
             // Also update accumulative distance in zenfitDistance
             const currentDist = Number(localStorage.getItem("zenfitDistance") || 0);
             localStorage.setItem("zenfitDistance", String(currentDist + distKm));
+
+            if (hasRecordedActivity) {
+                const currentCalories = Number(localStorage.getItem("zenfitCalories") || 0);
+                const currentSessions = Number(localStorage.getItem("zenfitWorkoutSessions") || 0);
+
+                localStorage.setItem("zenfitCalories", String(currentCalories + calories));
+                localStorage.setItem("zenfitWorkoutSessions", String(currentSessions + 1));
+
+                let heatmap = JSON.parse(localStorage.getItem("zenfitActivityData") || "[]");
+                if (!Array.isArray(heatmap)) heatmap = [];
+
+                let level = 1;
+                if (calories > 200) level = 2;
+                if (calories > 400) level = 3;
+                if (calories > 700) level = 4;
+
+                heatmap.push(level);
+                localStorage.setItem("zenfitActivityData", JSON.stringify(heatmap.slice(-35)));
+            }
         } catch (e) {
             console.error("Failed to save session:", e);
         }
