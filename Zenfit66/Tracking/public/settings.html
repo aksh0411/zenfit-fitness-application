@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings · ZENFIT</title>
+<link rel="stylesheet" href="css/local.css">
+<script defer src="js/settings.js"></script>
+<script defer src="js/planner.js"></script>
+</head>
+<body class="settings-page">
+<main>
+<a href="dashboard.html">← Dashboard</a>
+<h1>Settings &amp; backup</h1>
+<p id="accountName"></p>
+<p id="settingsStatus" role="status"></p>
+<section class="local-box">
+<h2>Dashboard preferences</h2>
+<form id="preferences">
+<label>Distance display in reports and history<select name="units"><option value="km">Kilometres</option><option value="mi">Miles</option></select></label>
+<div class="local-row">
+<label>Distance goal (km)<input name="distance" type="number" min="0.1" step="0.1" required></label>
+<label>Workout goal (sessions)<input name="sessions" type="number" min="1" required></label>
+</div>
+<button class="local-action">Save preferences</button>
+</form>
+</section>
+<section class="local-box">
+<h2>Account security</h2>
+<p>A new recovery code replaces the previous one. Keep it separate from your password.</p>
+<form id="issueCode">
+<label>Current password<input required type="password" name="secret" autocomplete="current-password"></label>
+<button class="local-action">Generate recovery code</button>
+<code hidden id="newCode"></code>
+</form>
+<button class="local-action secondary" id="revokeSessions">Sign out other sessions</button>
+</section>
+<section class="local-box">
+<h2>Fitness backup</h2>
+<p>Includes fitness records, this browser's GPS history and profile photo. Excludes login credentials and sessions. Keep your backup passphrase safe. You need it to restore the file.</p>
+<label>Backup passphrase (12 or more characters)<input id="backupPassword" type="password" minlength="12" required autocomplete="off"></label>
+<button class="local-action" id="backup">Download encrypted backup</button>
+<label>Choose a ZENFIT backup<input type="file" id="restoreFile" accept=".zenfit"></label>
+<button class="local-action secondary" id="restore">Review and restore</button>
+</section>
+<section class="local-box">
+<h2>Delete account</h2>
+<p>Deletes this account, sessions, synced records and cached data in this browser. Exported files, old JSON files and copies on other browsers remain.</p>
+<form id="deleteForm">
+<label>Current password<input name="secret" type="password" required autocomplete="current-password"></label>
+<label>Type DELETE to confirm<input name="confirmation" pattern="DELETE" required autocomplete="off"></label>
+<button class="local-action danger">Delete my account</button>
+</form>
+</section>
+<section class="local-box" id="guestControls" hidden>
+<h2>Guest data</h2>
+<p>Exiting keeps your records in this browser. Clearing guest data removes this browser’s guest records and photos. Export a backup first if you want to keep them.</p>
+<button class="local-action secondary" id="exitGuest">Exit guest mode</button>
+<button class="local-action danger" id="clearGuest">Clear guest data</button>
+</section>
+</main>
+</body>
+</html>

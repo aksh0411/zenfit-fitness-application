@@ -1,0 +1,32 @@
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; background:linear-gradient(135deg,#eef8ff,#dff3ff); color:#102a43; font:16px/1.5 "Segoe UI",sans-serif }
+.header,.container { width:min(100% - 32px,1000px); margin:auto }
+.header { display:flex; gap:18px; align-items:center; padding:32px 0 }
+h1,h2,h4 { margin:0 }
+h1 { font-size:clamp(24px,4vw,32px) }
+.header button { border:0; background:white; border-radius:14px; width:46px; height:46px; font-size:26px; cursor:pointer; color:inherit }
+.profile-card { display:grid; grid-template-columns:30% 1fr; gap:5%; background:#ffffffed; padding:clamp(18px,5vw,56px); border-radius:26px; box-shadow:0 20px 60px #18487312 }
+.visual-side { text-align:center }
+.photo-box { position:relative; width:min(100%,220px); aspect-ratio:1; border-radius:50%; background:#daf1f5; color:#006d71; display:grid; place-items:center; margin:auto; font-size:56px; font-weight:650 }
+.photo-box img { width:100%; height:100%; border-radius:50%; object-fit:cover; position:absolute }
+.photo-box label { position:absolute; bottom:8%; background:white; padding:8px 15px; font:600 14px "Segoe UI",sans-serif; border-radius:24px; cursor:pointer; box-shadow:0 3px 15px #12405716 }
+.photo-box input { position:absolute; width:1px; height:1px; opacity:0 }
+.photo-box:focus-within { outline:3px solid teal }
+.details-side { min-width:0; overflow-wrap:anywhere }
+h2 { font-size:clamp(28px,4vw,40px); letter-spacing:-.035em }
+p,h4 { color:#526b80 }
+#photoStatus,h4 { font-size:14px }
+.goal { margin:4px 0 24px }
+.stats-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.stat { border:1px solid #dcecf5; background:#f6fbff; border-radius:16px; padding:clamp(12px,2vw,22px) }
+.stat strong { display:block; font-size:clamp(18px,2.5vw,26px); margin-top:6px }
+.progress-box { margin-top:20px }
+.line { display:flex; justify-content:space-between }
+.bar { background:#edf4f8; margin-top:6px }
+#fatProgress { height:6px; background:teal }
+a { display:inline-block; margin:6px 20px 0 0; color:#006d71; font-weight:600 }
+@media(max-width:700px) {
+  .profile-card { grid-template-columns:1fr; gap:10px }
+  .photo-box { width:160px; font-size:40px }
+  .header { padding:18px 0 }
+}

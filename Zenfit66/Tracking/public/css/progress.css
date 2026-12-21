@@ -1,0 +1,73 @@
+.workout-layout.container {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 24px;
+}
+.z-progress { color: #15334a; min-width: 0; }
+.z-progress * { box-sizing: border-box; }
+.z-progress h2, .z-progress h3, .z-progress p { margin: 0; }
+.z-progress h2 { font-size: 1.18rem; font-weight: 700; }
+.z-progress h3 { font-size: 1rem; }
+.z-progress p, .z-progress small, .z-stats span {
+  font-size: .84rem; color: #52697b; line-height: 1.5;
+}
+.z-progress a, .z-progress summary {
+  color: #00747c; font-size: .9rem; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.z-row, .z-badges, .z-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.z-stats, .z-fields, .z-panels, .z-charts { display: grid; gap: 14px; margin: 18px 0; }
+.z-stats, .z-panels { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.z-charts, .z-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.z-stats div, .z-panels form, .z-charts article {
+  padding: 18px; background: #f2f8fa; border: 1px solid #e1edf1; border-radius: 16px; min-width: 0;
+}
+.z-stats strong, .z-list small { display: block; margin-top: 5px; }
+.z-stats strong { font-size: clamp(1rem, 2vw, 1.35rem); }
+.z-panels form { display: flex; flex-direction: column; gap: 10px; }
+.z-panels form > button, .z-panels form > .z-fields:last-child { margin-top: auto; }
+.z-fields { margin: 0; gap: 8px; }
+.z-fields label { font-size: .82rem; font-weight: 600; }
+.z-progress input, .z-progress select, .z-progress button {
+  padding: 10px 12px; background: #fff; color: #193747; border: 1px solid #c8d9de;
+  font: inherit; border-radius: 10px; min-height: 44px; width: auto; margin: 0; max-width: 100%;
+}
+.z-progress input, .z-progress select { font-size: 16px; }
+.z-fields input { margin-top: 5px; width: 100%; }
+.z-progress button, #saveWorkout {
+  background: #00777e; border: none; color: white; font-weight: 600; font-size: .88rem; cursor: pointer;
+}
+.z-progress button:hover, #saveWorkout:hover { background: #005b62; }
+.z-progress :focus-visible { outline: 3px solid #06a1ac; outline-offset: 3px; }
+.z-progress progress { width: 100%; accent-color: #00777e; height: 9px; }
+.z-charts { margin-bottom: 0; }
+.z-charts svg { width: 100%; display: block; margin-top: 8px; background: repeating-linear-gradient(#dce9ef 0 1px, transparent 1px 33%); }
+.z-charts polyline { stroke: #00777e; stroke-width: 2; fill: none; }
+.z-charts circle { fill: #00777e; stroke: white; stroke-width: 1; }
+.z-charts details { margin-top: 12px; max-height: 180px; overflow: auto; font-size: .88rem; line-height: 1.75; }
+.z-charts article > p { margin-top: 6px; }
+.z-badges { justify-content: flex-start; gap: 8px; margin-bottom: 16px; }
+.z-badges span { background: #f1f5f8; color: #566d7b; border-radius: 20px; padding: 7px 12px; font-size: .8rem; font-weight: 600; }
+.z-badges .earned { background: #d5f5ea; color: #146748; }
+#trainingOverview { margin-bottom: 20px; }
+.z-list { padding: 0; margin: 12px 0 0; }
+.z-list li { border-top: 1px solid #dbe8ed; padding: 14px 0; font-size: .9rem; }
+.z-list li span { font-variant-numeric: tabular-nums; }
+@media(max-width: 980px) {
+  .z-panels { grid-template-columns: 1fr; }
+  .workout-layout.container { grid-template-columns: 1fr; max-width: 680px; margin: 10px auto; }
+}
+@media(max-width: 600px) {
+  .z-charts { grid-template-columns: 1fr; }
+  .z-stats { gap: 6px; }
+  .z-stats div { padding: 10px 6px; text-align: center; }
+  .z-stats span { font-size: .75rem; }
+  .z-stats strong { font-size: .92rem; }
+  .workout-layout.container { padding: 12px; }
+  .workout-layout .card, .z-panels form, .z-charts article { padding: 16px; }
+  .z-fields button { padding: 10px 5px; }
+  .z-progress select { width: 100%; }
+}

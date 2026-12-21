@@ -1,0 +1,61 @@
+syntax = "proto3";
+package zenfit.v1;
+
+// The authenticated session owns the records. The id also guards stale tabs.
+message RecordBatch {
+  optional uint32 version = 1;
+  optional uint32 id = 2;
+  Workouts workouts = 3;
+  Activity latest = 4;
+  Measurements measurements = 5;
+  repeated TextRecord others = 6;
+  repeated string removed = 7;
+}
+message TextRecord {
+  optional string key = 1;
+  optional string value = 2;
+}
+message Workouts { repeated Activity entries = 1; }
+message Activity {
+  optional string name = 1;
+  optional uint64 recordedAt = 2;
+  optional string timestamp = 3;
+  optional double distanceKm = 4;
+  optional double durationSeconds = 5;
+  optional string durationText = 6;
+  optional double calories = 7;
+  optional string id = 8;
+  optional bool simulated = 9;
+  optional uint32 distanceMeters = 10;
+  optional string distanceText = 11;
+  optional double avgSpeedKmH = 12;
+  optional string calorieMethod = 13;
+  optional double metValue = 14;
+  optional string startLoc = 15;
+  optional string endLoc = 16;
+  Route route = 17;
+  Exercises exercises = 18;
+}
+message Route { repeated Point points = 1; }
+message Point {
+  optional double lat = 1;
+  optional double lng = 2;
+  optional double altitude = 3;
+  optional bool newSegment = 4;
+}
+message Exercises { repeated Lift lifts = 1; }
+message Lift {
+  optional string name = 1;
+  repeated Set sets = 2;
+}
+message Set {
+  optional uint32 reps = 1;
+  optional double kg = 2;
+}
+message Measurements { repeated Measurement entries = 1; }
+message Measurement {
+  optional string day = 1;
+  optional double height = 2;
+  optional double weight = 3;
+  optional string bmi = 4;
+}

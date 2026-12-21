@@ -1,31 +1,25 @@
 {
   "name": "tracking",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
+  "description": "ZENFIT health, fitness and nutrition tracker",
+  "main": "backend/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test backend/server.test.js",
     "dev": "node backend/server.js",
     "start": "node backend/server.js",
-    "serve-legacy": "node server.js",
-    "seed": "node backend/seed.js"
+    "test:browser": "node backend/browser-check.js",
+    "benchmark": "node backend/benchmark.js",
+    "build": "node -e \"const fs=require('fs'); for (const dir of ['css','js','images']) fs.cpSync('public/'+dir,'dist/'+dir,{recursive:true})\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.6.2",
-    "helmet": "^8.3.0",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.9.1",
-    "morgan": "^1.11.0"
+    "@libsql/client": "^0.18.0",
+    "protobufjs": "8.8.1"
   },
   "devDependencies": {
-    "mongodb-memory-server": "^11.2.0"
+    "playwright-core": "^1.66.1"
   }
 }

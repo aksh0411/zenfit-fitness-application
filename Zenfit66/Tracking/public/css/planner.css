@@ -1,0 +1,77 @@
+#weeklyPlan { margin-bottom: 20px; }
+#weeklyPlan #weekLabel { margin: 10px 0; }
+#weekDays { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; margin: 12px 0 16px; }
+#weekDays button {
+  display: grid; justify-items: center; gap: 6px; padding: 12px 0;
+  color: #345066; background: #f1f7fa; font-size: 13px;
+  border: 1px solid transparent; border-radius: 13px;
+}
+#weekDays button[aria-current] { border-color: #00878a; }
+#weekDays button[aria-pressed=true] { background: #00777e; color: #fff; }
+#weekDays strong { font-size: 1.15rem; }
+#weekDays small { color: inherit; font-size: .75rem; }
+.zf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.zf-actions button, .zf-actions a, .zf-dialog button, #strengthLog button, .zf-rest button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; min-height: 40px; height: auto; margin: 0; padding: 9px 13px;
+  border: none; border-radius: 10px; background: #e6f4f4; color: #00696e;
+  font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+#weeklyPlan .zf-actions button:not(#newEvent) { color: #00696e; background: #e6f4f4; }
+#weeklyPlan .zf-actions button, #weeklyPlan .zf-actions a { min-height: 40px; padding: 8px 13px; }
+#weeklyPlan #prevWeek, #weeklyPlan #nextWeek { font-size: 22px; line-height: 1; min-width: 40px; }
+.zf-actions a, .zf-dialog .zf-primary, #strengthLog #addLift, .zf-rest #restToggle {
+  background: #00777e; color: white;
+}
+.zf-actions button:hover, .zf-dialog button:hover, #strengthLog button:hover, .zf-rest button:hover { filter: brightness(.93); }
+.zf-event {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px; padding: 14px 0; border-top: 1px solid #dfebef;
+  color: #193849; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.zf-event > div { min-width: 0; }
+.zf-event small { color: #00777e; display: block; }
+.zf-dialog, #zfNotice {
+  box-sizing: border-box; color: #17364a; background: white; border: 1px solid #deeaee;
+  box-shadow: 0 20px 70px #0c354830; padding: 24px; border-radius: 22px;
+  width: min(460px,92vw); max-height: 88dvh; overflow-y: auto; margin: auto;
+}
+.zf-dialog::backdrop { background: #0d2a3e66; }
+.zf-dialog h2, .zf-rest h2 { margin: 0; font-size: 1.16rem; }
+.zf-dialog .z-row { margin-bottom: 12px; }
+.zf-dialog label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0; }
+.zf-dialog input, .zf-dialog select {
+  width: 100%; display: block; margin-top: 6px; min-width: 0; padding: 10px;
+  border: 1px solid #ccdde3; border-radius: 10px; color: inherit; background: white; font-size: 16px;
+}
+.zf-dialog p, #zfNotice p, .zf-rest p { font-size: .86rem; line-height: 1.5; color: #546c7e; margin: 5px 0; }
+.zf-dialog .zf-primary { width: 100%; margin-top: 12px; }
+.zf-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0,1fr); gap: 12px; }
+.zf-split label { margin: 0; }
+#zfNotice { position: fixed; right: 18px; bottom: 22px; z-index: 10000; padding: 18px; }
+#zfNotice > strong { display: block; color: #00777e; margin-bottom: 10px; }
+#zfNotice .zf-event { padding-bottom: 0; }
+#strengthLog, .zf-rest { padding: 15px; border-radius: 16px; background: #f1f7fa; margin-top: 18px; }
+#strengthLog label, .zf-rest label { margin: 0; color: #28495e; }
+#strengthLog button, .zf-rest .zf-actions { margin-top: 10px; }
+#strengthLog button:disabled { opacity: .6; cursor: default; }
+.zf-lift { padding-top: 14px; margin-top: 14px; border-top: 1px solid #cadae0; }
+.zf-set { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) auto; align-items: end; gap: 8px; margin-top: 10px; }
+.zf-set input { margin-top: 4px; padding: 8px; height: 40px; }
+.zf-set button { font-size: 18px; }
+.zf-rest .z-row { margin-bottom: 10px; }
+#restReadout { font-size: 1.5rem; font-weight: 700; color: #00777e; font-variant-numeric: tabular-nums; }
+.zf-sets { width: 100%; }
+.zf-sets strong { display: block; margin: 10px 0 3px; }
+.zf-dialog [hidden], #notifBtn .notif-dot[hidden], #strengthLog[hidden], #distanceField[hidden] { display: none; }
+@media(max-width: 600px) {
+  #weeklyPlan { padding: 15px; }
+  #weekDays { gap: 4px; }
+  #weekDays button { min-width: 0; font-size: 11px; border-radius: 9px; }
+  #weekDays strong { font-size: 1rem; }
+  .zf-dialog { padding: 17px; }
+  .zf-split { grid-template-columns: 1fr; }
+  #zfNotice { right: 4vw; bottom: 14px; }
+  .workout-layout input, .workout-layout select { font-size: 16px; }
+  #strengthLog, .zf-rest { padding: 12px; }
+}

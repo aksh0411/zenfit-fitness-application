@@ -1,0 +1,161 @@
+/* The athlete profile shares a single surface, with rules between sections. */
+html { font-size: 16px; }
+body {
+  --ink: #132f42;
+  --subtle: #506879;
+  --sea: #00777e;
+  --rule: #d3e3e7;
+  color: var(--ink);
+  background: #f8fbfc;
+  font-family: "Segoe UI Variable", "Segoe UI", Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.main-content {
+  max-width: 1220px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 54px) 42px;
+}
+.top-header, .header-left, .header-right, .identity, .athlete-summary, .challenge-heading, .records div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top-header, .challenge-heading, .records div, .athlete-summary { justify-content: space-between; }
+.top-header {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+}
+.header-title { font-size: 1.55rem; letter-spacing: -.04em; font-weight: 750; }
+.header-left { gap: 12px; }
+.icon-btn-hamburger {
+  display: grid;
+  place-items: center;
+  margin-left: -10px;
+  width: 42px;
+  height: 42px;
+  color: var(--ink);
+}
+.icon-btn-hamburger:hover { color: var(--sea); }
+.header-right .sidebar-brand { padding: 0; border: 0; }
+.header-right .sidebar-logo-icon, .header-avatar { box-shadow: none; background: var(--sea); }
+.header-right .sidebar-logo-text { font-size: 1.12rem; letter-spacing: -.025em; }
+.header-avatar { display: grid; place-items: center; text-decoration: none; }
+.athlete-page h2 { font-size: clamp(1.25rem, 2vw, 1.48rem); line-height: 1.25; margin: 0; letter-spacing: -.035em; font-weight: 700; }
+.athlete-page p, .athlete-page dt { color: var(--subtle); font-size: .94rem; line-height: 1.5; }
+.athlete-page p { margin-top: 7px; }
+.athlete-summary { padding: clamp(32px, 4vw, 55px) 0; gap: 36px; }
+.identity { min-width: 0; gap: 24px; }
+#athleteName { font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.12; overflow-wrap: anywhere; }
+#fitnessLevel { color: var(--sea); font-weight: 650; }
+.performance-ring {
+  width: 108px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: radial-gradient(circle closest-side,#f8fbfc 86%,transparent 88%),
+    conic-gradient(var(--sea) var(--score,0deg),#dcebed 0);
+}
+.performance-ring strong { font-size: 2rem; line-height: 1; }
+.performance-ring span { color: var(--subtle); font-size: .76rem; margin-top: 4px; }
+.totals { display: flex; gap: clamp(22px, 4.6vw, 64px); flex-shrink: 0; }
+.totals dd { margin-top: 4px; font-size: clamp(1.55rem, 2.3vw, 2rem); font-weight: 700; letter-spacing: -.045em; }
+.athlete-details {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 9%;
+  border-block: 1px solid var(--rule);
+  padding: 34px 0;
+}
+.athlete-details section { min-width: 0; }
+.athlete-page label { display: block; font-size: .85rem; color: var(--subtle); font-weight: 600; }
+.athlete-page select, .athlete-page input {
+  background: white;
+  border: 1px solid #c2d5db;
+  border-radius: 9px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  height: 44px;
+  padding: 0 12px;
+  width: 100%;
+  margin-top: 7px;
+  transition: border-color .2s;
+}
+.athlete-page :is(select,input):hover { border-color: var(--sea); }
+.challenge-heading { flex-wrap: wrap; gap: 6px; }
+#challengeGoal { padding: 0 4px; border: 0; font-size: .9rem; font-weight: 650; color: var(--sea); width: auto; margin: 0; height: 32px; background: transparent; }
+#challengeProgress { width: 100%; margin: 18px 0 12px; border: 0; border-radius: 8px; height: 7px; background: #dcebed; accent-color: var(--sea); }
+#challengeProgress::-webkit-progress-bar { background: #dcebed; border-radius: 8px; }
+#challengeProgress::-webkit-progress-value { background: var(--sea); border-radius: 8px; }
+#activeDays { display: flex; list-style: none; justify-content: space-between; }
+#activeDays li { display: grid; gap: 5px; place-items: center; font-size: .8rem; color: var(--subtle); }
+#activeDays strong { font-size: .94rem; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--ink); }
+#activeDays .trained strong { color: white; background: var(--sea); }
+#activeDays [aria-current] strong { outline: 1px solid var(--sea); outline-offset: 1px; }
+.records { margin-top: 8px; }
+.records div { padding: 12px 0; }
+.records div + div, #partnerBoard li { border-top: 1px solid var(--rule); }
+.records dd { font-weight: 650; white-space: nowrap; }
+.partners { padding: 32px 0; }
+#partnerForm { margin: 22px 0 26px; display: flex; align-items: flex-end; gap: 14px; }
+.partners .local-row { gap: 14px; margin: 0; min-width: 0; flex: 1; }
+.partners .local-row label { min-width: 0; flex: 1; }
+.partners > .local-row { max-width: 530px; }
+.partners .local-action { margin: 0; height: 44px; font-weight: 600; }
+#partnerBoard { margin-top: 22px; list-style: none; }
+#partnerBoard li { display: grid; grid-template-columns: 32px 1fr 1fr 90px 76px; align-items: center; padding: 14px 0; gap: 10px; font-size: .93rem; overflow-wrap: anywhere; }
+#partnerBoard span, .pro-note { font-size: .85rem; color: var(--subtle); }
+#partnerBoard button { background: none; color: #9a3943; padding: 0; }
+.pro-note { padding-top: 18px; border-top: 1px solid var(--rule); }
+.athlete-nav { display: flex; align-self: stretch; gap: clamp(24px,3vw,46px); }
+.athlete-nav .tab, .athlete-nav .tab.active, .athlete-nav .tab:hover:not(.active) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: transparent; color: var(--subtle);
+  padding: 0 2px; border-radius: 0; box-shadow: none; font-size: .92rem;
+  position: relative;
+}
+.athlete-nav .tab.active, .athlete-nav .tab:hover:not(.active) { color: var(--sea); }
+.athlete-nav .tab.active::after {
+  content: ''; position: absolute; inset: auto 0 -21px; height: 3px; background: currentColor;
+}
+.athlete-bell { position: relative; display: grid; place-items: center; width: 38px; height: 42px; color: var(--ink); }
+.athlete-bell:hover { color: var(--sea); }
+:focus-visible { outline: 3px solid #008d92; outline-offset: 3px; }
+.athlete-page button { transition: filter .2s; }
+.athlete-page button:hover { filter: brightness(.88); }
+@media(max-width:900px) {
+  .top-header { flex-wrap: wrap; gap: 8px; padding: 14px 0 0; }
+  .athlete-nav { order: 3; width: 100%; gap: 10px; justify-content: space-around; }
+  .athlete-nav .tab, .athlete-nav .tab.active { height: 48px; font-size: .86rem; }
+  .athlete-nav .tab.active::after { bottom: 0; }
+  .header-right { gap: 6px; }
+  .athlete-summary { align-items: stretch; flex-direction: column; gap: 26px; }
+  .totals { justify-content: space-between; }
+  .athlete-details { gap: 5%; grid-template-columns: 1fr 1fr; }
+  #partnerForm { flex-wrap: wrap; }
+  #partnerForm .local-row { flex-basis: 100%; }
+}
+@media(max-width:700px) {
+  .header-right .sidebar-brand { display: none; }
+  .header-title { font-size:1.35rem; }
+  .performance-ring { width: 86px; }
+  .identity { gap: 16px; }
+  .totals { gap: 12px; }
+  .totals dt { font-size: .8rem; }
+  .totals dd { font-size: clamp(1.16rem,5vw,1.5rem); }
+  .athlete-details { display: block; padding: 0; }
+  .athlete-details section, .partners { padding: 24px 0; }
+  .athlete-details section + section { border-top: 1px solid var(--rule); }
+  .partners .local-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  #partnerForm .local-row label:first-child { grid-column: 1/-1; }
+  #partnerBoard li { grid-template-columns: 24px minmax(0,1fr) auto; gap: 4px; }
+  #partnerBoard li span:nth-child(3) { grid-column: 2; grid-row: 2; }
+  #partnerBoard li button { grid-column: 3; grid-row: 2; }
+  .athlete-nav .tab svg { width: 17px; }
+}

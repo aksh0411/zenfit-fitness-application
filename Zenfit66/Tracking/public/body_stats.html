@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Body Profile · ZENFIT</title>
+  <link rel="stylesheet" href="css/body_stats.css">
+  <link rel="stylesheet" href="css/planner.css">
+  <script defer src="js/planner.js"></script>
+  <script defer src="js/body_stats.js"></script>
+</head>
+<body>
+  <header class="header">
+    <button aria-label="Go back" onclick="history.length > 1 ? history.back() : location.assign('health.html')">←</button>
+    <h1>Body Profile</h1>
+  </header>
+  <main class="container">
+    <section class="profile-card">
+      <div class="visual-side">
+        <div class="photo-box">
+          <span id="initials" aria-hidden="true"></span>
+          <img id="profilePhoto" alt="Profile" hidden>
+          <label for="photoUpload">Change photo</label>
+          <input type="file" id="photoUpload" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <p role="status" id="photoStatus">Photo saved on this device only</p>
+      </div>
+      <div class="details-side">
+        <h2 id="userName"></h2>
+        <p class="goal" id="userGoal"></p>
+        <div class="stats-grid">
+          <div class="stat"><h4>Height</h4><strong id="height">—</strong></div>
+          <div class="stat"><h4>Weight</h4><strong id="weight">—</strong></div>
+          <div class="stat"><h4>BMI</h4><strong id="bmi">—</strong></div>
+          <div class="stat"><h4>Estimated BMR</h4><strong id="bmr">—</strong></div>
+        </div>
+        <div class="progress-box" id="composition" hidden>
+          <div class="line">Body fat <b id="bodyFat"></b></div>
+          <div class="bar"><div id="fatProgress"></div></div>
+        </div>
+        <p id="hint"></p>
+        <a href="health.html#dailyLog">Update measurements</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

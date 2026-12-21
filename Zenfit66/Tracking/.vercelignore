@@ -1,0 +1,10 @@
+backend/data/
+backend/*.test.js
+backend/benchmark.js
+backend/browser-check.js
+.env*
+*.zenfit
+*.sqlite*
+*.log
+dist/
+node_modules/

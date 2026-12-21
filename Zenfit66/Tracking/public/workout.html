@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENFIT — Workout</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Arial;
+}
+
+body{
+background:#eaf5fc;
+color:#10213b;
+}
+
+
+.container{
+
+max-width:500px;
+margin:50px auto;
+padding:20px;
+
+}
+
+
+.card{
+
+background:white;
+border-radius:20px;
+padding:30px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+
+h1{
+
+font-size:26px;
+margin-bottom:20px;
+
+}
+
+
+label{
+
+display:block;
+font-size:14px;
+font-weight:700;
+margin-top:18px;
+
+}
+
+
+input,
+select{
+
+width:100%;
+height:48px;
+border:1px solid #ddd;
+border-radius:12px;
+padding:0 15px;
+margin-top:8px;
+
+}
+
+
+button{
+
+margin-top:25px;
+width:100%;
+height:50px;
+border:0;
+border-radius:14px;
+
+background:#10213b;
+color:white;
+
+font-weight:700;
+font-size:16px;
+
+}
+
+
+.back{
+
+display:block;
+margin-top:15px;
+text-align:center;
+color:#1599e3;
+text-decoration:none;
+
+}
+
+
+.success{
+
+margin-top:15px;
+padding:12px;
+border-radius:10px;
+
+background:#e4faee;
+color:#148653;
+
+display:none;
+
+}
+
+
+</style>
+
+<link rel="stylesheet" href="css/progress.css">
+<script src="js/progress.js" defer></script>
+<link rel="stylesheet" href="css/planner.css">
+<script defer src="js/planner.js"></script>
+<link rel="stylesheet" href="css/local.css">
+</head>
+
+
+<body>
+
+
+<main class="container workout-layout">
+
+
+<div class="card">
+
+
+<h1>
+🏋 Add Workout
+</h1>
+
+
+<label for="exercise">
+Exercise
+</label>
+
+
+<select id="exercise">
+
+<option value="Running">
+🏃 Running
+</option>
+
+
+<option value="Cycling">
+🚴 Cycling
+</option>
+
+
+<option value="Weight Training">
+🏋 Weight Training
+</option>
+
+
+<option value="Yoga">
+🧘 Yoga
+</option>
+
+
+<option value="HIIT">
+🔥 HIIT
+</option>
+
+
+</select>
+
+
+
+<section id="strengthLog" hidden>
+  <label for="routineList">Saved routines</label>
+  <select id="routineList"><option value="">Select a routine</option></select>
+  <button type="button" id="saveRoutine">Save current routine</button>
+  <label for="liftSearch">Exercise library</label>
+  <input type="search" id="liftSearch" placeholder="Search by movement or muscle">
+  <select id="liftChoice" aria-label="Strength exercise"></select>
+  <button type="button" id="addLift">+ Add exercise</button>
+  <div id="liftList"></div>
+</section>
+<label for="duration">
+Duration (minutes)
+</label>
+
+
+<input 
+type="number"
+id="duration"
+min="0"
+onkeydown="if(event.key==='-'||event.key==='+'||event.key==='e'||event.key==='E') event.preventDefault()"
+oninput="if(this.value < 0) this.value = Math.abs(this.value);"
+placeholder="30"
+>
+
+
+
+<div id="distanceField">
+<label for="distance">
+Distance (km)
+</label>
+
+
+<input
+type="number"
+id="distance"
+min="0"
+onkeydown="if(event.key==='-'||event.key==='+'||event.key==='e'||event.key==='E') event.preventDefault()"
+oninput="if(this.value < 0) this.value = Math.abs(this.value);"
+placeholder="5"
+>
+
+
+
+</div>
+<section class="zf-rest" aria-labelledby="timerHeading">
+  <div class="z-row"><h2 id="timerHeading">Rest timer</h2><output id="restReadout" role="timer">01:00</output></div>
+  <label for="restSeconds">Seconds</label>
+  <input id="restSeconds" type="number" value="60" min="1" max="3600" required>
+  <div class="zf-actions"><button id="restToggle">Start</button><button id="restReset">Reset</button></div>
+  <p id="restMessage" role="status"></p>
+</section>
+<button id="saveWorkout">
+
+Save Workout
+
+</button>
+
+
+<div 
+class="success"
+id="success"
+>
+Workout Added Successfully ✅
+</div>
+
+
+<a 
+href="dashboard.html"
+class="back"
+>
+← Back Dashboard
+</a>
+
+
+</div>
+
+
+<section class="card z-progress" id="trainingHistory">
+  <div class="z-row"><h2>Workout history</h2><select id="trainingFilter" aria-label="Filter workout history"><option value="">All activities</option></select></div>
+  <div id="trainingRecords" class="z-stats"></div>
+  <h3>Recent sessions</h3>
+  <ol id="trainingList" class="z-list"></ol>
+  <button type="button" id="moreSessions" hidden>Show more</button>
+</section>
+</main>
+
+<script src="js/strength.js"></script>
+<script src="js/workout.js"></script>
+
+
+</body>
+</html>
